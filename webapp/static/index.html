@@ -1,20 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CourseCompass · recommandation de cours MIT</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header>
-  <strong>CourseCompass</strong>
-  <nav id="nav" hidden>
-    <button data-view="chat">Assistant</button><button data-view="profile">Mon profil</button>
-    <button data-view="history">Historique</button>
-  </nav>
-  <span id="who"></span>
-</header>
-<main id="main"></main>
+
+<!-- Livres animés en arrière-plan -->
+<div class="books-bg" aria-hidden="true">
+  <div class="book"></div><div class="book"></div><div class="book"></div>
+  <div class="book"></div><div class="book"></div><div class="book"></div>
+  <div class="book"></div><div class="book"></div><div class="book"></div>
+  <div class="book"></div><div class="book"></div><div class="book"></div>
+</div>
+
+<div class="shell" id="shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cc-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff9aa2"/>
+            <stop offset="35%" stop-color="#ffd59a"/>
+            <stop offset="70%" stop-color="#a8d8ff"/>
+            <stop offset="100%" stop-color="#b8a8ff"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#cc-grad)"/>
+        <rect x="2" y="2" width="44" height="44" rx="14" fill="white" fill-opacity=".18"/>
+        <!-- Livre ouvert -->
+        <path d="M13 15.5c4-1.4 8-1.4 11 0v17c-3-1.4-7-1.4-11 0v-17Z" fill="white" fill-opacity=".95"/>
+        <path d="M24 15.5c3-1.4 7-1.4 11 0v17c-4-1.4-8-1.4-11 0v-17Z" fill="white" fill-opacity=".75"/>
+        <!-- Aiguille de boussole -->
+        <circle cx="24" cy="24" r="9.2" fill="white" fill-opacity=".92"/>
+        <path d="M24 16.5l2.4 7.5H21.6L24 16.5Z" fill="#6d5efc"/>
+        <path d="M24 31.5l-2.4-7.5h4.8L24 31.5Z" fill="#ff9aa2"/>
+        <circle cx="24" cy="24" r="1.6" fill="#1b2036"/>
+      </svg>
+      <span class="brand-name">Course<em>Compass</em></span>
+    </div>
+
+    <div class="nav-label">Navigation</div>
+    <nav id="nav" hidden>
+      <button data-view="chat">Assistant</button>
+      <button data-view="profile">Mon profil</button>
+      <button data-view="history">Historique</button>
+    </nav>
+
+    <div class="spacer" style="flex:1"></div>
+    <div class="nav-label">Recherche</div>
+    <nav>
+      <button onclick="location.href='/research'">Ouvrir la recherche</button>
+    </nav>
+  </aside>
+
+  <!-- CONTENU -->
+  <div class="content">
+    <header class="topbar">
+      <h1>Tableau de bord</h1>
+      <div class="spacer"></div>
+      <span id="who"></span>
+    </header>
+    <main id="main"></main>
+  </div>
+
+</div>
+
 <div id="toast" role="alert" hidden></div>
 <script src="/static/common.js"></script>
 <script src="/static/app.js"></script>
